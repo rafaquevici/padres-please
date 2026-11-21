@@ -44,8 +44,8 @@ func is_holding_stamp() -> bool:
 var current_day: int = 1
 var days_total: int = 5
 
-var day_duration: float = 10.0
-var time_remaining: float = 10.0
+var day_duration: float = 300.0
+var time_remaining: float = 300.0
 var time_running: bool = false
 
 
