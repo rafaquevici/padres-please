@@ -26,4 +26,5 @@ func _on_character_input(
 	if event is InputEventMouseButton \
 	and event.button_index == MOUSE_BUTTON_LEFT \
 	and event.pressed:
-		GameState.finish_game(GameState.endings.HUMAN)
+		if GameState.is_holding_pistol():
+			GameState.finish_game(GameState.endings.HUMAN)

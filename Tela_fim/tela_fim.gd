@@ -4,6 +4,7 @@ extends Control
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	play_again.pressed.connect(restart)
 	change_ending()
