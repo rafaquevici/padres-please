@@ -3,6 +3,9 @@ extends Node
 signal day_ending
 signal day_started
 
+var normal_dialogue_bag: Array[DialogueBlock] = []
+var possessed_dialogue_bag: Array[DialogueBlock] = []
+var last_dialogue: DialogueBlock = null
 var item_in_hand: Control = null
 var current_npc: NpcData = null
 var current_money = 30
@@ -108,6 +111,9 @@ func lose_faith(amount: int) -> void:
 	faith = max(faith, 0)
 	
 func restart_game() -> void:
+	normal_dialogue_bag.clear()
+	possessed_dialogue_bag.clear()
+	last_dialogue = null
 	get_tree().paused = false
 	current_money = 30
 	items_buyied.clear()

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueBlock" format=3 uid="uid://bp1fspq6el0mn"]
+
+[ext_resource type="Script" uid="uid://dcl2035rt3xix" path="res://Data/DialogueBlock.gd" id="1_nt76d"]
+
+[resource]
+script = ExtResource("1_nt76d")
+dialogues = Array[String](["Os animais fogem de mim agora.", "Até o gato de casa não chega mais perto.", "Ontem os pássaros pararam de cantar quando passei."])
+metadata/_custom_type_script = "uid://dcl2035rt3xix"

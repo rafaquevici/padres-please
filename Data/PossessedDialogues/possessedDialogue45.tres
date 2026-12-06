@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueBlock" format=3]
+
+[ext_resource type="Script" uid="uid://dcl2035rt3xix" path="res://Data/DialogueBlock.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+dialogues = Array[String](["Eu não tenho mais reflexo na água.", "No espelho ainda apareço, mas na água não.", "O rio me mostra outra coisa."])
+metadata/_custom_type_script = "uid://dcl2035rt3xix"

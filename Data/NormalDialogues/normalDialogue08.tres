@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueBlock" format=3 uid="uid://hi6pkleurgeu"]
+
+[ext_resource type="Script" uid="uid://dcl2035rt3xix" path="res://Data/DialogueBlock.gd" id="1_guui3"]
+
+[resource]
+script = ExtResource("1_guui3")
+dialogues = Array[String](["Padre, tenho inveja da minha vizinha.", "Ela tem tudo o que eu sempre quis ter.", "Sei que é pecado, mas não consigo evitar."])
+metadata/_custom_type_script = "uid://dcl2035rt3xix"

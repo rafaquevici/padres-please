@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueBlock" format=3 uid="uid://cc4r2gslkommg"]
+
+[ext_resource type="Script" uid="uid://dcl2035rt3xix" path="res://Data/DialogueBlock.gd" id="1_yfyuu"]
+
+[resource]
+script = ExtResource("1_yfyuu")
+dialogues = Array[String](["Padre, tenho tido pesadelos.", "Sonho que estou caindo e nunca chego ao chão.", "Minha mãe diz que é ansiedade. Deve ser."])
+metadata/_custom_type_script = "uid://dcl2035rt3xix"

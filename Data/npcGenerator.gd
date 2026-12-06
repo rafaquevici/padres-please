@@ -16,14 +16,22 @@ func generate_names() -> String:
 func generate_possessed() -> bool:
 	return randi_range(0, 1) == 1
 
-var possessed = generate_possessed()
-
 @warning_ignore("shadowed_variable")
 func generate_dialogues(possessed: bool) -> DialogueBlock:
-	if (possessed):
-		return database.possessedDialogue.pick_random()
+	if possessed:
+		return _draw_from_bag(GameState.possessed_dialogue_bag, database.possessedDialogue)
 	else:
-		return database.normalDialogue.pick_random() 
+		return _draw_from_bag(GameState.normal_dialogue_bag, database.normalDialogue)
+
+func _draw_from_bag(bag: Array[DialogueBlock], source: Array[DialogueBlock]) -> DialogueBlock:
+	if bag.is_empty():
+		bag.append_array(source)
+		bag.shuffle()
+		if bag.size() > 1 and bag.back() == GameState.last_dialogue:
+			bag.push_front(bag.pop_back())
+	var block: DialogueBlock = bag.pop_back()
+	GameState.last_dialogue = block
+	return block
 
 func generate_npc() -> NpcData:
 	var npc = NpcData.new()
