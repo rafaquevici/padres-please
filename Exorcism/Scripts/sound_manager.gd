@@ -6,7 +6,8 @@ extends Node
 
 func play_music(is_playing: bool):
 	if is_playing:
-		music.play()
+		if not music.playing:
+			music.play()
 	else:
 		music.stop()
 

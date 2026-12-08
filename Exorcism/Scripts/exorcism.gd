@@ -89,6 +89,7 @@ func end_exorcism():
 	open_confessional()
 
 func open_confessional():
+	SoundManager.play_music(false)
 	get_tree().change_scene_to_file("res://Confessional/confessional.tscn")
 	
 func used_pistol():
