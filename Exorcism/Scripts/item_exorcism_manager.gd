@@ -19,6 +19,13 @@ var smoke: GPUParticles2D
 var incensary_scene = preload("res://Incensary/Incensary.tscn")
 
 
+func _process(delta: float) -> void:
+	if GameState.is_holding_incensary():
+		SoundManager.play_corrente(true)
+	else:
+		SoundManager.play_corrente(false)
+
+
 func _on_item_cross_pressed():
 	if item_cross.icon != null and cursor.texture == closed_hand and GameState.item_in_hand == null:
 		cursor.texture = holding_cross_hand

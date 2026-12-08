@@ -12,11 +12,12 @@ config_version=5
 
 config/name="Padres-Please"
 run/main_scene="uid://buvugoekbabp5"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]
 
 GameState="*uid://dih6lchem1bn6"
+SoundManager="*uid://fwb65y7kf8f6"
 
 [display]
 

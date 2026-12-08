@@ -17,4 +17,5 @@ func set_text(newRes: Resource):
 	$Panel/RichTextLabel.append_text(resource.name + "\n")
 	$Panel/RichTextLabel.append_text("\n")
 	$Panel/RichTextLabel.append_text(resource.description + "\n")
-		
+	$Panel/RichTextLabel.append_text("\n")
+	$Panel/RichTextLabel.append_text("Preço: " + str(resource.price) + ",00" + "✞" + "\n")

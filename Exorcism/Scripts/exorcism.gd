@@ -12,7 +12,6 @@ extends Control
 @onready var scenario: Control = $UI/Moving_scenario
 @onready var ui: Control = $UI
 @onready var item_exorcism_manager: Control = $Managers/Item_exorcism_manager
-@onready var sound_manager: Control = $Managers/Sound_manager
 @onready var character_manager: Control = $Managers/Character_manager
 @onready var demon_manager: Control = $Managers/Demon_manager
 @onready var smoke_container: CanvasLayer = $UI/Smoke_Container
@@ -26,7 +25,7 @@ var money_acquired: float
 func _ready():
 	demon_manager.is_possessed = GameState.current_npc.possessed
 	print(GameState.current_npc.possessed)
-	sound_manager.play_music(true)
+	SoundManager.play_music(true)
 	character_manager._get_character(GameState.current_npc.sprite, true)
 	GameState.exorcism_time = 0.0
 	cronometro.counting = true
@@ -45,7 +44,7 @@ func _ready():
 	confessional.pressed.connect(open_confessional)
 
 func _process(delta: float):
-	var velocidade: float = 100.0
+	var velocidade: float = 200.0
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var half_size: Vector2 = cursor.size / 2.0
@@ -86,7 +85,7 @@ func end_exorcism():
 	money_acquired = int(money_acquired)
 	GameState.current_money += money_acquired
 	print(GameState.current_money)
-	sound_manager.play_music(false)
+	SoundManager.play_music(false)
 	open_confessional()
 
 func open_confessional():
@@ -94,5 +93,5 @@ func open_confessional():
 	
 func used_pistol():
 		if GameState.is_holding_pistol():
+			SoundManager.play_tiro()
 			consumables.free_item("Pistol")
-			GameState.items.remove_at(0)

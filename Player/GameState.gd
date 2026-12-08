@@ -27,6 +27,9 @@ var current_ending: endings
 func is_holding_cross() -> bool:
 	return item_in_hand != null and item_in_hand.name == "ItemCross"
 	
+func is_holding_incensary() -> bool:
+	return item_in_hand != null and item_in_hand.name == "Incensary"
+	
 func is_holding_pistol() -> bool:
 	if item_in_hand == null or not item_in_hand.has_meta("item"):
 		return false

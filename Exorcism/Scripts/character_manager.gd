@@ -1,7 +1,6 @@
 extends Node
 
 @onready var moving_scenario: Control = $"../../UI/Moving_scenario"
-
 var animation_scene = preload("res://Animations/Characters.tscn")
 
 func _get_character(name: String, is_animated_p: bool):
@@ -27,4 +26,5 @@ func _on_character_input(
 	and event.button_index == MOUSE_BUTTON_LEFT \
 	and event.pressed:
 		if GameState.is_holding_pistol():
+			SoundManager.play_tiro()
 			GameState.finish_game(GameState.endings.HUMAN)

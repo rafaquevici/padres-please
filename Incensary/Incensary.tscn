@@ -69,6 +69,7 @@ amount_ratio = 0.5
 texture = ExtResource("2_0ddbo")
 lifetime = 4.77
 preprocess = 4.0
+visibility_rect = Rect2(-1000, -1000, 2000, 2000)
 draw_order = 2
 process_material = SubResource("ParticleProcessMaterial_e4eud")
 
