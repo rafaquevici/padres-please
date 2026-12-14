@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dbt04otloq7mp" path="res://Menu/menu_inicial.gd" id="1_uxq0m"]
 [ext_resource type="Texture2D" uid="uid://dyaxykm1djfku" path="res://Animations/Spritesheets/Captura de tela 2026-10-12 192453.png" id="2_srrnt"]
+[ext_resource type="PackedScene" uid="uid://d2b3kxf7ex644" path="res://Menu/PadreRosto/PadreRosto.tscn" id="3_anolm"]
 [ext_resource type="FontFile" uid="uid://cttbt5b77jjlq" path="res://Fonts/HOMEVIDEO-BLG6G.TTF" id="3_crxnc"]
 [ext_resource type="Script" uid="uid://bqh6nev0vhtu2" path="res://Menu/check_button.gd" id="4_srrnt"]
 [ext_resource type="Script" uid="uid://ceyl3wq8jjdqw" path="res://Menu/audio_control.gd" id="5_crxnc"]
+[ext_resource type="AudioStream" uid="uid://c1t0oxicqixge" path="res://Data/SoundData/Padre's menu.mp3" id="6_a4ecl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iyevl"]
 modulate_color = Color(1.6319928, 1.6218463, 1.6568162, 1)
@@ -127,6 +129,9 @@ offset_top = -6.0
 offset_right = 1155.0
 offset_bottom = 647.0
 texture = ExtResource("2_srrnt")
+
+[node name="PadreRosto" parent="Wallpaper" unique_id=1126371870 instance=ExtResource("3_anolm")]
+position = Vector2(360, 0)
 
 [node name="BotoesPrincipais" type="VBoxContainer" parent="." unique_id=443472003]
 unique_name_in_owner = true
@@ -339,6 +344,10 @@ scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_w6878")
 autoplay = "default"
 frame_progress = 0.71683246
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=326133317]
+stream = ExtResource("6_a4ecl")
+autoplay = true
 
 [connection signal="pressed" from="BotoesPrincipais/IniciarJogo" to="." method="_on_InciarJogo_pressed"]
 [connection signal="pressed" from="BotoesPrincipais/Opcoes" to="." method="_on_Opcoes_pressed"]

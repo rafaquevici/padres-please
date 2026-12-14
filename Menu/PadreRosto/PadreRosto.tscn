@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://d2b3kxf7ex644"]
+
+[sub_resource type="GDScript" id="GDScript_dn6i2"]
+script/source = "extends Node2D
+
+
+
+@export var iris_max_distance: float = 6.0
+
+@export var pupil_max_distance: float = 7.0
+
+@export var full_look_distance: float = 300.0
+@export var follow_speed: float = 10.0
+
+const LEFT_EYE_CENTER := Vector2(270, 466)
+const RIGHT_EYE_CENTER := Vector2(467, 458)
+
+@onready var olho_esquerdo: Sprite2D = $OlhoEsquerdo
+@onready var olho_direito: Sprite2D = $OlhoDireito
+@onready var pupila_esquerda: Sprite2D = $PupilaEsquerda
+@onready var pupila_direita: Sprite2D = $PupilaDireita
+
+
+func _process(delta: float) -> void:
+	var mouse := get_local_mouse_position()
+
+	_look_at_mouse(olho_esquerdo, pupila_esquerda, LEFT_EYE_CENTER, mouse, delta)
+	_look_at_mouse(olho_direito, pupila_direita, RIGHT_EYE_CENTER, mouse, delta)
+
+
+func _look_at_mouse(eye: Sprite2D, pupil: Sprite2D, center: Vector2, mouse: Vector2, delta: float) -> void:
+	var to_mouse := mouse - center
+	var direction := to_mouse.normalized()
+	var strength := clampf(to_mouse.length() / full_look_distance, 0.0, 1.0)
+
+	var eye_target := direction * iris_max_distance * strength
+	var pupil_target := eye_target + direction * pupil_max_distance * strength
+
+	var t := 1.0 - exp(-follow_speed * delta)
+	eye.position = eye.position.lerp(eye_target, t)
+	pupil.position = pupil.position.lerp(pupil_target, t)
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dscmm"]
+load_path = "res://.godot/imported/rosto_1.png-d2890bd3bbd352440a6ccd232a85370f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wofu6"]
+load_path = "res://.godot/imported/rosto_2.png-7375e1601419abb79a690510fe48042f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3hr81"]
+load_path = "res://.godot/imported/rosto_3.png-9aba0361ade9350db6df3e1315f3cd8c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_467vv"]
+load_path = "res://.godot/imported/rosto_4.png-c79bf91b36c76bc8851fdce8c146ffe5.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rosto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_dscmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_wofu6")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_3hr81")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_467vv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hxedk"]
+load_path = "res://.godot/imported/olho_esquerdo.png-d19cdf08876167627ec36031e128cc9c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vdv8v"]
+load_path = "res://.godot/imported/olho_direito.png-de5c4640f4923b382e27655107410e28.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_makkb"]
+load_path = "res://.godot/imported/pupila_esquerda.png-ae4a1d13c726cbe12074dabf8c8151a4.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pa4fl"]
+load_path = "res://.godot/imported/pupila_direita.png-2565f61c613ec0e5806d4c60561a5563.ctex"
+
+[node name="PadreRosto" type="Node2D" unique_id=453350289]
+scale = Vector2(0.6, 0.6)
+script = SubResource("GDScript_dn6i2")
+
+[node name="Rosto" type="AnimatedSprite2D" parent="." unique_id=869638735]
+sprite_frames = SubResource("SpriteFrames_rosto")
+autoplay = "default"
+centered = false
+
+[node name="OlhoEsquerdo" type="Sprite2D" parent="." unique_id=1152523334]
+texture = SubResource("CompressedTexture2D_hxedk")
+centered = false
+
+[node name="OlhoDireito" type="Sprite2D" parent="." unique_id=406864518]
+texture = SubResource("CompressedTexture2D_vdv8v")
+centered = false
+
+[node name="PupilaEsquerda" type="Sprite2D" parent="." unique_id=1096735712]
+texture = SubResource("CompressedTexture2D_makkb")
+centered = false
+
+[node name="PupilaDireita" type="Sprite2D" parent="." unique_id=2139760830]
+texture = SubResource("CompressedTexture2D_pa4fl")
+centered = false

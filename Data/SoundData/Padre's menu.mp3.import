@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c1t0oxicqixge"
+path="res://.godot/imported/Padre's menu.mp3-01a1c9d6f45f02b2a833233078517cc1.mp3str"
+
+[deps]
+
+source_file="res://Data/SoundData/Padre's menu.mp3"
+dest_files=["res://.godot/imported/Padre's menu.mp3-01a1c9d6f45f02b2a833233078517cc1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
