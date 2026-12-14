@@ -1,15 +1,28 @@
 [gd_scene format=3 uid="uid://buvugoekbabp5"]
 
 [ext_resource type="Script" uid="uid://dbt04otloq7mp" path="res://Menu/menu_inicial.gd" id="1_uxq0m"]
-[ext_resource type="Texture2D" uid="uid://dyaxykm1djfku" path="res://Animations/Spritesheets/Captura de tela 2026-10-12 192453.png" id="2_srrnt"]
 [ext_resource type="PackedScene" uid="uid://d2b3kxf7ex644" path="res://Menu/PadreRosto/PadreRosto.tscn" id="3_anolm"]
 [ext_resource type="FontFile" uid="uid://cttbt5b77jjlq" path="res://Fonts/HOMEVIDEO-BLG6G.TTF" id="3_crxnc"]
 [ext_resource type="Script" uid="uid://bqh6nev0vhtu2" path="res://Menu/check_button.gd" id="4_srrnt"]
 [ext_resource type="Script" uid="uid://ceyl3wq8jjdqw" path="res://Menu/audio_control.gd" id="5_crxnc"]
 [ext_resource type="AudioStream" uid="uid://c1t0oxicqixge" path="res://Data/SoundData/Padre's menu.mp3" id="6_a4ecl"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iyevl"]
-modulate_color = Color(1.6319928, 1.6218463, 1.6568162, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_botao"]
+
+[sub_resource type="Theme" id="Theme_menu"]
+default_font = ExtResource("3_crxnc")
+default_font_size = 36
+Button/colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
+Button/colors/font_focus_color = Color(0.9098039, 0, 0.101960786, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_botao")
+Button/styles/hover = SubResource("StyleBoxEmpty_botao")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_botao")
+Button/styles/normal = SubResource("StyleBoxEmpty_botao")
+Button/styles/pressed = SubResource("StyleBoxEmpty_botao")
+Label/colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
 
 [sub_resource type="Gradient" id="Gradient_jrnjl"]
 
@@ -29,82 +42,6 @@ border_blend = true
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eoq0q"]
 bg_color = Color(0.9254902, 0, 0.20392157, 1)
 
-[sub_resource type="AudioStream" id="AudioStream_hf8ey"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1klhj"]
-region = Rect2(0, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u145q"]
-region = Rect2(640, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_alsst"]
-region = Rect2(1280, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0bx73"]
-region = Rect2(1920, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_md48n"]
-region = Rect2(2560, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lev6q"]
-region = Rect2(3200, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j0txv"]
-region = Rect2(3840, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_edf0h"]
-region = Rect2(4480, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i7wyy"]
-region = Rect2(5120, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tvxi7"]
-region = Rect2(5760, 0, 640, 360)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u3uhe"]
-region = Rect2(6400, 0, 640, 360)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_w6878"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1klhj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u145q")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_alsst")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0bx73")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_md48n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lev6q")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j0txv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_edf0h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i7wyy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tvxi7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u3uhe")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
-
 [node name="MenuInicial" type="Control" unique_id=763819313]
 layout_mode = 3
 anchors_preset = 15
@@ -112,210 +49,80 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_menu")
 script = ExtResource("1_uxq0m")
 
-[node name="Wallpaper" type="Panel" parent="." unique_id=1001193274]
+[node name="Fundo" type="ColorRect" parent="." unique_id=1132949834]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_iyevl")
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="TextureRect" type="TextureRect" parent="Wallpaper" unique_id=1897623581]
-layout_mode = 0
-offset_top = -6.0
-offset_right = 1155.0
-offset_bottom = 647.0
-texture = ExtResource("2_srrnt")
-
-[node name="PadreRosto" parent="Wallpaper" unique_id=1126371870 instance=ExtResource("3_anolm")]
+[node name="PadreRosto" parent="." unique_id=1126371870 instance=ExtResource("3_anolm")]
 position = Vector2(360, 0)
 
-[node name="BotoesPrincipais" type="VBoxContainer" parent="." unique_id=443472003]
+[node name="BotoesPrincipais" type="VBoxContainer" parent="." unique_id=609408021]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 37.0
-offset_top = -9.0
-offset_right = 102.0
-offset_bottom = 57.0
-grow_vertical = 2
-scale = Vector2(4.5, 4.5)
-theme_override_constants/separation = -11
-
-[node name="IniciarJogo" type="TextureButton" parent="BotoesPrincipais" unique_id=1110514067]
-layout_mode = 2
-size_flags_vertical = 3
-tooltip_text = "
-"
-
-[node name="IniciarJogo" type="Label" parent="BotoesPrincipais/IniciarJogo" unique_id=538353822]
 layout_mode = 0
-offset_left = 1.333334
-offset_top = 12.0
-offset_right = 231.33333
-offset_bottom = 47.0
-scale = Vector2(0.25, 0.25)
-theme_override_colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_fonts/font = ExtResource("3_crxnc")
-theme_override_font_sizes/font_size = 32
+offset_left = 45.0
+offset_top = 360.0
+offset_right = 345.0
+offset_bottom = 590.0
+theme_override_constants/separation = 24
+
+[node name="IniciarJogo" type="Button" parent="BotoesPrincipais" unique_id=645138679]
+layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "INICIAR JOGO"
+alignment = 0
 
-[node name="Opcoes" type="TextureButton" parent="BotoesPrincipais" unique_id=1088929454]
+[node name="Opcoes" type="Button" parent="BotoesPrincipais" unique_id=283648832]
 layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Opcoes" type="Label" parent="BotoesPrincipais/Opcoes" unique_id=1801949351]
-layout_mode = 0
-offset_left = 1.5555558
-offset_top = 11.333332
-offset_right = 127.55556
-offset_bottom = 56.333332
-scale = Vector2(0.25, 0.25)
-theme_override_colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_fonts/font = ExtResource("3_crxnc")
-theme_override_font_sizes/font_size = 32
+mouse_default_cursor_shape = 2
 text = "OPÇÕES"
+alignment = 0
 
-[node name="Sair" type="TextureButton" parent="BotoesPrincipais" unique_id=78467003]
+[node name="Sair" type="Button" parent="BotoesPrincipais" unique_id=1052723536]
 layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Sair" type="Label" parent="BotoesPrincipais/Sair" unique_id=1506425061]
-layout_mode = 0
-offset_left = 3.1111107
-offset_top = 10.888888
-offset_right = 80.111115
-offset_bottom = 55.88889
-scale = Vector2(0.25, 0.25)
-theme_override_colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_fonts/font = ExtResource("3_crxnc")
-theme_override_font_sizes/font_size = 32
+mouse_default_cursor_shape = 2
 text = "SAIR"
+alignment = 0
 
-[node name="Opcoes" type="Panel" parent="." unique_id=532869380]
+[node name="Opcoes" type="VBoxContainer" parent="." unique_id=322151648]
 unique_name_in_owner = true
 process_mode = 3
 visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -52.0
-offset_right = -14.0
-offset_bottom = -52.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
+layout_mode = 0
+offset_left = 45.0
+offset_top = 340.0
+offset_right = 345.0
+offset_bottom = 600.0
+theme_override_constants/separation = 24
 
-[node name="Voltar" type="TextureButton" parent="Opcoes" unique_id=1347289705]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -101.0
-offset_top = 1.0
-offset_right = -36.0
-offset_bottom = 31.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3.1, 2.4)
-size_flags_vertical = 3
-
-[node name="VoltarTexto" type="Label" parent="Opcoes" unique_id=188180345]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -47.0
-offset_top = 27.333336
-offset_right = 47.0
-offset_bottom = 54.333336
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_fonts/font = ExtResource("3_crxnc")
-theme_override_font_sizes/font_size = 25
-text = "VOLTAR"
-
-[node name="BotaoTelaCheia" type="TextureRect" parent="Opcoes" unique_id=2069180803]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -101.0
-offset_top = -49.0
-offset_right = -36.0
-offset_bottom = -19.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3.1, 2.4)
-
-[node name="CheckButton" type="CheckButton" parent="Opcoes" unique_id=830723702]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -82.0
-offset_top = -41.0
-offset_right = 85.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_colors/font_focus_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_colors/font_pressed_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_colors/font_hover_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.9098039, 0, 0.101960786, 1)
-theme_override_fonts/font = ExtResource("3_crxnc")
-theme_override_font_sizes/font_size = 20
+[node name="CheckButton" type="CheckButton" parent="Opcoes" unique_id=729236265]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 28
 text = "TELA CHEIA"
 script = ExtResource("4_srrnt")
 
-[node name="BotaoVolume" type="TextureRect" parent="Opcoes" unique_id=202166156]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.99997
-offset_top = -100.000015
-offset_right = -36.0
-offset_bottom = -70.000015
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3.1, 2.4)
+[node name="Volume" type="VBoxContainer" parent="Opcoes" unique_id=1015118873]
+layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="AudioControl" type="HSlider" parent="Opcoes" unique_id=236519879]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = 75.33333
-offset_right = 68.0
-offset_bottom = 91.33333
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VolumeTexto" type="Label" parent="Opcoes/Volume" unique_id=652171045]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "VOLUME"
+
+[node name="AudioControl" type="HSlider" parent="Opcoes/Volume" unique_id=1125329005]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_01hwc")
 theme_override_styles/slider = SubResource("StyleBoxLine_eoq0q")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_01hwc")
@@ -325,33 +132,20 @@ step = 0.05
 value = 1.0
 script = ExtResource("5_crxnc")
 
-[node name="IconeSom" type="TextureRect" parent="Opcoes/AudioControl" unique_id=1252269931]
-layout_mode = 0
-offset_left = -24.000002
-offset_top = -2.0
-offset_right = 15.999998
-offset_bottom = 38.0
-scale = Vector2(0.5, 0.5)
+[node name="Voltar" type="Button" parent="Opcoes" unique_id=1414330307]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 28
+text = "VOLTAR"
+alignment = 0
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Opcoes/AudioControl" unique_id=438485687]
-stream = SubResource("AudioStream_hf8ey")
-autoplay = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opcoes" unique_id=537366840]
-texture_filter = 1
-position = Vector2(8.666665, 32.666668)
-scale = Vector2(1.2, 1.2)
-sprite_frames = SubResource("SpriteFrames_w6878")
-autoplay = "default"
-frame_progress = 0.71683246
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=326133317]
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=449920259]
 stream = ExtResource("6_a4ecl")
 autoplay = true
 
 [connection signal="pressed" from="BotoesPrincipais/IniciarJogo" to="." method="_on_InciarJogo_pressed"]
 [connection signal="pressed" from="BotoesPrincipais/Opcoes" to="." method="_on_Opcoes_pressed"]
 [connection signal="pressed" from="BotoesPrincipais/Sair" to="." method="_on_Saida_pressed"]
-[connection signal="pressed" from="Opcoes/Voltar" to="." method="_on_voltar_pressed"]
 [connection signal="toggled" from="Opcoes/CheckButton" to="Opcoes/CheckButton" method="_on_toggled"]
-[connection signal="value_changed" from="Opcoes/AudioControl" to="Opcoes/AudioControl" method="_on_value_changed"]
+[connection signal="value_changed" from="Opcoes/Volume/AudioControl" to="Opcoes/Volume/AudioControl" method="_on_value_changed"]
+[connection signal="pressed" from="Opcoes/Voltar" to="." method="_on_voltar_pressed"]

@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 [autoload]
 
 GameState="*uid://dih6lchem1bn6"
+PauseMenu="*res://Pause/PauseMenu.tscn"
 
 [display]
 
