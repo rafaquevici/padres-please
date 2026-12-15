@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 
 GameState="*uid://dih6lchem1bn6"
 PauseMenu="*res://Pause/PauseMenu.tscn"
+SoundManager="*uid://fwb65y7kf8f6"
 
 [display]
 

@@ -32,6 +32,9 @@ func buy_item():
 		return
 
 	GameState.current_money -= data.price
+	
+	if data.name == "Pistola":
+		GameState.items.remove_at(0)
 
 	GameState.items_buyied.append(data)
 

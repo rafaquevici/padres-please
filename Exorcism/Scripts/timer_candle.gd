@@ -1,6 +1,6 @@
 extends TextureProgressBar
 
-@export var total_duration: float = 50.0
+@export var total_duration: float = 100.0
 
 func _process(_delta: float) -> void:
 	if GameState.current_npc.possessed:

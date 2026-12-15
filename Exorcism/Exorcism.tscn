@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://bfshqxkkfrj0u" path="res://Exorcism/Sprites/turibulunm.png" id="11_hr6i8"]
 [ext_resource type="Script" uid="uid://cnacgy1ovwau4" path="res://Exorcism/Scripts/item_exorcism_manager.gd" id="11_jxvec"]
 [ext_resource type="Texture2D" uid="uid://dyaxykm1djfku" path="res://Animations/Spritesheets/Captura de tela 2026-10-12 192453.png" id="12_065et"]
-[ext_resource type="Script" uid="uid://b3fweyqkmy46i" path="res://Exorcism/Scripts/sound_manager.gd" id="12_ciivl"]
 [ext_resource type="Texture2D" uid="uid://tnf655x7sb51" path="res://Exorcism/Sprites/prateleistantes (1).png" id="12_vvjxw"]
 [ext_resource type="Texture2D" uid="uid://bucpqr5dmhebj" path="res://DemonObsessive/PlaceHolders/Captura de tela 2026-09-24 210920.png" id="13_vj4gg"]
 [ext_resource type="Script" uid="uid://c3dbw3q65q4rb" path="res://Exorcism/Scripts/demon_manager.gd" id="14_tb4rk"]
@@ -24,7 +23,6 @@
 [ext_resource type="Script" uid="uid://cd06q2nvpqyu8" path="res://Exorcism/Scripts/character_manager.gd" id="16_tyltd"]
 [ext_resource type="Script" uid="uid://c6af2sngdgq08" path="res://Exorcism/Scripts/ui_manager.gd" id="17_26huy"]
 [ext_resource type="Script" uid="uid://c6ca47f8qa0wq" path="res://Exorcism/Scripts/consumables.gd" id="19_e8o6h"]
-[ext_resource type="AudioStream" uid="uid://bxsf2lhtcfmrm" path="res://Exorcism/Sounds/exorcismo.mp3" id="21_o4s2a"]
 [ext_resource type="Script" uid="uid://d2vg0ege2vxkr" path="res://Exorcism/Scripts/timer_candle.gd" id="24_ntq6v"]
 
 [sub_resource type="Theme" id="Theme_vj4gg"]
@@ -332,13 +330,6 @@ item_cross_texture = ExtResource("9_5hked")
 incensary_texture = ExtResource("11_hr6i8")
 closed_hand = ExtResource("8_ik8ot")
 holding_cross_hand = ExtResource("5_3tqnv")
-
-[node name="Sound_manager" type="Control" parent="Managers" unique_id=1758878210]
-anchors_preset = 0
-script = ExtResource("12_ciivl")
-
-[node name="Music" type="AudioStreamPlayer" parent="Managers/Sound_manager" unique_id=85916189]
-stream = ExtResource("21_o4s2a")
 
 [node name="Demon_manager" type="Control" parent="Managers" unique_id=810149973]
 anchors_preset = 0

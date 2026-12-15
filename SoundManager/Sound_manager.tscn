@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://fwb65y7kf8f6"]
+
+[ext_resource type="Script" uid="uid://b3fweyqkmy46i" path="res://Exorcism/Scripts/sound_manager.gd" id="1_knmjr"]
+[ext_resource type="AudioStream" uid="uid://bxsf2lhtcfmrm" path="res://Exorcism/Sounds/exorcismo.mp3" id="2_ahq6o"]
+[ext_resource type="AudioStream" uid="uid://bf4odein1ctex" path="res://Exorcism/Sounds/8-bit-tiro.wav" id="3_8jm8e"]
+[ext_resource type="AudioStream" uid="uid://d1u6gvbfdnqba" path="res://Exorcism/Sounds/corrente_2.wav" id="4_ahq6o"]
+
+[node name="SoundManager" type="Node" unique_id=1943137235]
+script = ExtResource("1_knmjr")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1461778288]
+stream = ExtResource("2_ahq6o")
+
+[node name="tiro" type="AudioStreamPlayer" parent="." unique_id=86189412]
+process_mode = 3
+process_priority = 3
+stream = ExtResource("3_8jm8e")
+
+[node name="corrente" type="AudioStreamPlayer" parent="." unique_id=2046366420]
+process_mode = 3
+process_priority = 4
+stream = ExtResource("4_ahq6o")
